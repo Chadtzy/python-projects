@@ -1,0 +1,60 @@
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "Error: Undefined"
+    else:
+        return a/b
+
+def modulus(a, b):
+    if b == 0:
+        return "Error: Undefined"
+    else:
+        return a % b
+
+def display_menu():
+    print("\nMENU")
+    print("=" * 30)
+    print("| 1. Add")
+    print("| 2. Subtract")
+    print("| 3. Multiply")
+    print("| 4. Divide")
+    print("| 5. Modulus")
+    print("=" * 30)
+
+while True:
+    display_menu()
+    choice = input("Enter your choice (1-5): ")
+
+    if choice in ['1', '2', '3', '4', '5']:
+        try:
+            num1, num2 = map(float, input("Enter two integers separated by space: ").split())
+            
+            if choice == '1':
+                result = add(num1, num2)
+            elif choice == '2':
+                result = subtract(num1, num2)
+            elif choice == '3':
+                result = multiply(num1, num2)
+            elif choice == '4':
+                result = divide(num1, num2)
+            elif choice == '5':
+                result = modulus(num1, num2)
+            
+            print(f"Result: {result}")
+        except ValueError:
+            print("Invalid input! Please enter integers only.")
+    else:
+        print("Invalid choice! Please select from 1 to 5.")
+    
+    cont = input("Press y or Y to continue: ")
+    if cont.lower() != 'y':
+        print("Exiting program...")
+        break
